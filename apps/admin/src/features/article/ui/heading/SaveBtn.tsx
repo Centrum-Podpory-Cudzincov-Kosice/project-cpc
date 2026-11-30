@@ -2,15 +2,22 @@
 
 import styles from "../../article.module.css";
 import {useArticleEditor} from "@/features/providers/ArticleEditorProvider";
+import {usePathname, useRouter} from "next/navigation";
 
 export function SaveBtn() {
     const {submitArticle, setMessage} = useArticleEditor();
+    const pathname = usePathname();
+    const {replace} = useRouter();
 
     const handleSave = async () => {
         try {
-            const success = await submitArticle();
+            const id = await submitArticle();
 
-            if(success) {
+            if(id) {
+                if (pathname === "/article/new") {
+                    replace(`/article/${id}`);
+                }
+
                 setMessage({
                     type: "success",
                     title: "Článok je uložený"

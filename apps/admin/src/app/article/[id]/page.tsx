@@ -11,13 +11,15 @@ export default function ArticlePage() {
     const params = useParams<{ id: string }>();
     const articleId = params.id;
 
-    const {editExisting, loading} = useArticleEditor();
+    const {article, editExisting, loading} = useArticleEditor();
 
     if (!articleId) throw new Error("No article found");
 
     useEffect(() => {
-        editExisting(articleId);
-    }, [articleId]);
+        if (article.id !== articleId) {
+            editExisting(articleId);
+        }
+    }, [article.id, articleId, editExisting]);
 
     return loading ? (
         <div className={styles.navigationLoading}>

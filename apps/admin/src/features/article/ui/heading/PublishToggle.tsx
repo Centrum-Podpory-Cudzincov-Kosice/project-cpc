@@ -1,19 +1,28 @@
+"use client";
+
 import styles from "../../article.module.css";
 import {useArticleEditor} from "@/features/providers/ArticleEditorProvider";
 import Modal from "@/features/modal/modal";
 import {useState} from "react";
+import {usePathname, useRouter} from "next/navigation";
 
 export default function PublishToggle() {
     const {article, submitArticle, unpublishArticle, setMessage} = useArticleEditor();
     const [openModal, setOpenModal] = useState<boolean>(false);
+    const pathname = usePathname();
+    const {replace} = useRouter();
 
     const openModalHandler = () => setOpenModal(true);
     const closeModalHandler = () => setOpenModal(false);
 
     const handlePublish = async () => {
-        const success = await submitArticle(true);
+        const id = await submitArticle(true);
 
-        if (success) {
+        if (id) {
+            if (pathname === "/article/new") {
+                replace(`/article/${id}`);
+            }
+
             setMessage({
                 type: "success",
                 title: "Článok je publikovaný"

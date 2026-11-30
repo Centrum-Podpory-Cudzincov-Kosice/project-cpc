@@ -7,7 +7,7 @@ import {useEffect, useState} from "react";
 const EXIT_ANIMATION_MS = 320;
 
 export default function ArticleMessageHandler() {
-    const {message, setMessage} = useArticleEditor();
+    const {message, setMessage, loading} = useArticleEditor();
     const [visibleMessage, setVisibleMessage] = useState(message);
     const [isExiting, setIsExiting] = useState(false);
 
@@ -32,7 +32,7 @@ export default function ArticleMessageHandler() {
     }, [message, visibleMessage]);
 
     useEffect(() => {
-        if (!message) return;
+        if (!message || loading) return;
 
         const delay = message.type === "success" ? 3000 : 6000;
 
@@ -41,9 +41,9 @@ export default function ArticleMessageHandler() {
         }, delay);
 
         return () => clearTimeout(timeout);
-    }, [message, setMessage]);
+    }, [message, loading, setMessage]);
 
-    if (!visibleMessage) return null;
+    if (loading || !visibleMessage) return null;
 
     return (
         <ArticleMessageModal

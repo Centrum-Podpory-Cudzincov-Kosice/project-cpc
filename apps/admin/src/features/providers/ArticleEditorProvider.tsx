@@ -42,7 +42,7 @@ const ArticleEditorContext = createContext<{
     unselectImage: () => void,
 
     editExisting: (id: string) => Promise<void>,
-    submitArticle: (published?: boolean) => Promise<boolean>,
+    submitArticle: (published?: boolean) => Promise<string | null>,
     unpublishArticle: () => Promise<boolean>,
     deleteArticle: () => Promise<boolean>
 } | undefined>(undefined);
@@ -193,7 +193,7 @@ export default function ArticleEditorProvider({children}: {
                     details: missing,
                 });
 
-                return false;
+                return null;
             }
 
             const formData = new FormData();
@@ -237,7 +237,7 @@ export default function ArticleEditorProvider({children}: {
                 value: mapArticleToEditorState(res.data),
             });
 
-            return true;
+            return String(res.data.id);
         } catch (e) {
             console.error(e);
 
@@ -248,7 +248,7 @@ export default function ArticleEditorProvider({children}: {
                     : "Článok sa nepodarilo vytvoriť",
             });
 
-            return false;
+            return null;
         } finally {
             setLoading(false);
         }
